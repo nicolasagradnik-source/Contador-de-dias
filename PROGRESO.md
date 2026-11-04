@@ -142,5 +142,63 @@ Proyecto: contador de días hasta una fecha (JavaScript en el navegador: `index.
 - Pulir mensajes: `Falta 1 día`, `montón` con tilde, y decidir `<` o `<=` en los límites.
 - Mensajes de commit que cuenten qué hace el programa.
 
+## Clase 6: funciones (completada)
+
+**Qué vio**
+- Una función es un pedazo de código con nombre: `function nombre(parámetro) { ... }`; se usa llamándola, `nombre(valor)`.
+- Parámetros (lo que la función necesita) y `return` (lo que devuelve).
+- `return` solo existe adentro de una función ("illegal return statement" si está afuera).
+- `return` vs `console.log`: con `console.log` adentro de la función, la caja que guarda el resultado queda `undefined`.
+- Un `return` devuelve una sola cosa: para unir texto y números se usa `+` (con coma devolvía solo la última pieza).
+- Una función debe usar sus parámetros, no cajas de afuera.
+
+**Qué logró**
+- `calcularDiasQueFaltan(fecha)`: recibe una fecha y devuelve los días redondeados.
+- `armarMensaje(dias, nombreEvento)`: devuelve el mensaje que corresponde a los días (pasó, hoy, 1 día, ya casi, uff, faltan X).
+- Programa principal corto: calcula los días con una función, arma el mensaje con la otra y lo muestra.
+- Limpió `script.js` de las cuentas y pruebas viejas.
+- Commit y push de la clase 6 hechos por él.
+
+**Qué le costó**
+- Entender que `return` y `console.log` no son lo mismo (vio `undefined`).
+- Escribir `return` fuera de una función, y las llaves al mover la cadena `if` adentro de `armarMensaje` (cerró la función demasiado abajo).
+- Pasar los datos correctos a la función: pasó `cumple` (una fecha) en vez de los días, y `diasRedondeados` (cuenta vieja) en vez de `diasQueFaltan`.
+- Comparar con cajas de afuera en vez del parámetro.
+- Se frustró varias veces: los mensajes más cortos y un paso a la vez le funcionan mejor.
+
+**Pendiente**
+- Responder el chequeo de las clases 5 y 6 (por qué `&&` en el rango y `||` en el fin de semana; para qué sirve una función; `return` vs `console.log`; qué es un parámetro).
+- Usar `nombreEvento` en algún mensaje (por ejemplo "Faltan 50 días para Mi cumple"); hoy el parámetro no se usa.
+- Mostrar los días también en `Uff, falta un montón`; pulir `Falta 1 día`.
+- Dejar el aviso de fin de semana también dentro de una función (opcional).
+- Nombres de variables: minúscula (`evento`), sin tildes; fechas con formato `"2027-04-15"`.
+
+## Clase 7: arrays y loops (completada, falta el chequeo y la limpieza)
+
+**Qué vio**
+- Array: una lista entre corchetes `[ ]`; el primer elemento está en la posición 0; `lista.length` dice cuántos hay.
+- `for (let i = 0; i < lista.length; i++)`: repite un bloque para cada elemento; `i` es la posición y cambia en cada vuelta (por eso `let`).
+- Dos listas "en paralelo" (nombres y fechas): la posición `i` de cada una corresponde al mismo evento.
+- Formato de fechas: `new Date("25/12/2026")` da `Invalid Date` y `"07/10/2027"` se lee como mes/día; funciona `"2026/12/25"` (año/mes/día).
+- Una caja no se puede declarar dos veces con el mismo nombre (`has already been declared`).
+
+**Qué logró**
+- Listas `nombres` y `fechas` con 3 eventos y un `for` que, por cada uno, calcula los días con `calcularDiasQueFaltan(new Date(fechas[i]))` y arma el mensaje con `armarMensaje(...)`.
+- Modificó `armarMensaje` para que el último caso diga `Faltan X días para <evento>`.
+- Resolvió llaves mal cerradas en la función y en el `for`.
+
+**Qué le costó**
+- Escribir un `return` suelto, afuera de una función (3 veces); cuesta ver que el cambio va en una línea que ya existe, en `armarMensaje`.
+- Repetir el bloque entero una vez por evento, en vez de usar una sola lista y un solo `for`.
+- Llaves: `}` en vez de `{`, y perder la que cierra la función al borrar líneas.
+- Se frustró con los ejercicios de "completar los huecos": pidió que no se le den esqueletos con huecos, sino pistas en palabras. Se frenó al hacer commit y push.
+
+**Pendiente**
+- Responder el chequeo de las clases 5, 6 y 7 (array y posición 0; qué hace el `for` y para qué sirve `i`; por qué dos listas en paralelo; `&&` vs `||`; `return` vs `console.log`).
+- Limpiar `script.js`: sacar los `console.log` de prueba (nombres[0], nombres.length, el primer `for`, los `new Date` del experimento) y decidir si siguen las líneas del evento único.
+- Los mensajes `Uff, falta un montón` y `¡Ya casi!` no dicen de qué evento son; usar `nombreEvento` también ahí.
+- Practicar el ciclo `git status`, `git add`, `git commit -m`, `git push` sin ayuda: hoy se trabó.
+- Nombres de variables en minúscula y sin tildes (`diasQueFaltanPara`); fechas con formato año/mes/día.
+
 ## Próxima clase
-Clase 6: funciones (para qué sirven, parámetros y `return`). Misión: pasar el código a funciones como `calcularDiasQueFaltan(fecha)` y `armarMensaje(dias, nombreEvento)`.
+Clase 8: objetos. Misión: cada evento como un objeto `{ nombre, fecha, emoji }` y encontrar y destacar el más cercano.

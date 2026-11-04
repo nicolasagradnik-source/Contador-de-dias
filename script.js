@@ -23,10 +23,16 @@ if (dias < 0) {
 } else if (dias >= 100) {
   return("Uff, falta un montón");
 } else {
- return("Faltan " + ((Math.round (dias))) + " días");
+ return("Faltan " + ((Math.round (dias))) + " días " + "para " + nombreEvento);
 }
 }
 const diasQueFaltan = calcularDiasQueFaltan(cumple); 
 const mensaje = armarMensaje(diasQueFaltan, Evento);
  console.log(mensaje);
-
+const nombres = ["Navidad", "Año Nuevo", "Cumple Eze"];
+const fechas  = ["2026/12/25","2027/01/01","2027/07/10"]
+for (let i = 0; i < nombres.length; i++) {
+  const DiasQueFaltanPara = calcularDiasQueFaltan(new Date(fechas[i]));
+  const mensaje = armarMensaje(DiasQueFaltanPara, nombres[i]);
+  console.log(mensaje) ; 
+}
