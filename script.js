@@ -36,3 +36,11 @@ for (let i = 0; i < nombres.length; i++) {
   const mensaje = armarMensaje(DiasQueFaltanPara, nombres[i]);
   console.log(mensaje) ; 
 }
+const TresFechasImportantes =  [
+{nombre: "Navidad", Fecha: "2026/12/25", Emoji: "🌲"},
+{nombre: "Año Nuevo", Fecha: "2027/01/01", Emoji: "😎"},
+{nombre: "Cumple Eze", Fecha: "2027/07/10", Emoji: "😁"}
+];
+for (let i = 0; i < TresFechasImportantes.length; i++) {
+console.log(TresFechasImportantes[i].nombre, TresFechasImportantes[i].Fecha, TresFechasImportantes[i].Emoji); 
+}

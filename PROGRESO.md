@@ -200,5 +200,34 @@ Proyecto: contador de días hasta una fecha (JavaScript en el navegador: `index.
 - Practicar el ciclo `git status`, `git add`, `git commit -m`, `git push` sin ayuda: hoy se trabó.
 - Nombres de variables en minúscula y sin tildes (`diasQueFaltanPara`); fechas con formato año/mes/día.
 
+## Clase 8: objetos (en curso, retomar)
+
+**Qué vio**
+- Un objeto agrupa datos con etiquetas: `{ nombre: "Koko", edad: 3 }`; se lee con `objeto.etiqueta`.
+- Un objeto `const` se puede modificar por dentro (`mascota.edad = 4`); lo que `const` impide es reemplazar la caja entera.
+- Lista de objetos: `lista[i].etiqueta` (primero la posición, después la etiqueta). `lista.etiqueta` da `undefined`.
+- JavaScript distingue mayúsculas y minúsculas en las etiquetas (`Emoji` no es `emoji`).
+
+**Qué logró hasta ahora**
+- Una sola lista, `TresFechasImportantes`, con 3 objetos (Navidad, Año Nuevo, Cumple Eze), cada uno con `nombre`, `Fecha` y `Emoji`.
+- Un `for` que recorre la lista y muestra nombre, fecha y emoji de cada evento.
+
+**Dónde quedó (retomar acá)**
+1. Usar `calcularDiasQueFaltan` y `armarMensaje` adentro del `for` nuevo, con los datos de `TresFechasImportantes[i]`, y mostrar el emoji junto al mensaje (el `for` viejo con `nombres`/`fechas` hace algo parecido).
+2. Encontrar y destacar el evento **más cercano** (la parte 2 de la misión).
+3. Borrar las listas viejas `nombres` y `fechas`, el `for` viejo y las líneas del evento único (29 a 31).
+4. Preguntas de cierre y commit.
+
+**Qué le costó**
+- Armar un solo objeto con las tres etiquetas juntas (primero hizo un objeto por etiqueta) y una sola lista con los tres (primero hizo una lista por evento).
+- Detalles de sintaxis: el `=` después del nombre (`const Navidad = {`), las comas entre objetos, las llaves.
+- Pasó varios intentos con mensajes de error; se cansó y cortó la clase para dormir.
+
+**Pendiente de clases anteriores**
+- Responder el chequeo de las clases 5, 6, 7 y 8.
+- `Uff, falta un montón` y `¡Ya casi!` no dicen de qué evento son.
+- Practicar él solo `git add`, `git commit -m`, `git push`.
+- Nombres de variables en minúscula y sin tildes (`diasQueFaltanPara`); etiquetas `fecha` y `emoji` en minúscula como en la misión.
+
 ## Próxima clase
-Clase 8: objetos. Misión: cada evento como un objeto `{ nombre, fecha, emoji }` y encontrar y destacar el más cercano.
+Retomar la clase 8 en el punto de arriba. Después, clase 9: pedir datos al usuario y validar.
