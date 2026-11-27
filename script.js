@@ -42,5 +42,25 @@ const TresFechasImportantes =  [
 {nombre: "Cumple Eze", Fecha: "2027/07/10", Emoji: "😁"}
 ];
 for (let i = 0; i < TresFechasImportantes.length; i++) {
-console.log(TresFechasImportantes[i].nombre, TresFechasImportantes[i].Fecha, TresFechasImportantes[i].Emoji); 
+const GuardaLosDias = calcularDiasQueFaltan(new Date(TresFechasImportantes[i].Fecha))
+const mensaje = armarMensaje(GuardaLosDias, TresFechasImportantes[i].nombre) 
+console.log (mensaje,TresFechasImportantes[i].Emoji); 
 }
+
+const DiasQueQuedan = [
+{nombre: "Navidad", Fecha: "2026/12/25", Emoji: "🌲"},
+{nombre: "Año Nuevo", Fecha: "2027/01/01", Emoji: "😎"},
+{nombre: "Cumple Eze", Fecha: "2027/07/10", Emoji: "😁"}
+];
+
+let masCerca = DiasQueQuedan[0];
+
+for (let i = 1; i < DiasQueQuedan.length; i++) {
+  if (DiasQueQuedan[i].Fecha < masCerca.Fecha) {
+    masCerca = DiasQueQuedan[i];
+  }
+}
+
+console.log("El evento más cercano es", masCerca.nombre, masCerca.Emoji);
+
+
