@@ -200,7 +200,7 @@ Proyecto: contador de días hasta una fecha (JavaScript en el navegador: `index.
 - Practicar el ciclo `git status`, `git add`, `git commit -m`, `git push` sin ayuda: hoy se trabó.
 - Nombres de variables en minúscula y sin tildes (`diasQueFaltanPara`); fechas con formato año/mes/día.
 
-## Clase 8: objetos (en curso, retomar)
+## Clase 8: objetos (completada)
 
 **Qué vio**
 - Un objeto agrupa datos con etiquetas: `{ nombre: "Koko", edad: 3 }`; se lee con `objeto.etiqueta`.
@@ -208,26 +208,28 @@ Proyecto: contador de días hasta una fecha (JavaScript en el navegador: `index.
 - Lista de objetos: `lista[i].etiqueta` (primero la posición, después la etiqueta). `lista.etiqueta` da `undefined`.
 - JavaScript distingue mayúsculas y minúsculas en las etiquetas (`Emoji` no es `emoji`).
 
-**Qué logró hasta ahora**
-- Una sola lista, `TresFechasImportantes`, con 3 objetos (Navidad, Año Nuevo, Cumple Eze), cada uno con `nombre`, `Fecha` y `Emoji`.
-- Un `for` que recorre la lista y muestra nombre, fecha y emoji de cada evento.
+- Para encontrar "el menor" se usa `let` y un `for`: se arranca con el primer elemento y, si otro es menor, se reemplaza. Con objetos se guarda el objeto entero (`masCerca`), y al final se piden sus etiquetas.
 
-**Dónde quedó (retomar acá)**
-1. Usar `calcularDiasQueFaltan` y `armarMensaje` adentro del `for` nuevo, con los datos de `TresFechasImportantes[i]`, y mostrar el emoji junto al mensaje (el `for` viejo con `nombres`/`fechas` hace algo parecido).
-2. Encontrar y destacar el evento **más cercano** (la parte 2 de la misión).
-3. Borrar las listas viejas `nombres` y `fechas`, el `for` viejo y las líneas del evento único (29 a 31).
-4. Preguntas de cierre y commit.
+**Qué logró**
+- Una sola lista, `TresFechasImportantes`, con 3 objetos (Navidad, Año Nuevo, Cumple Eze), cada uno con `nombre`, `Fecha` y `Emoji`.
+- Un `for` que usa `calcularDiasQueFaltan` y `armarMensaje` con los datos de cada objeto y muestra el mensaje con el emoji.
+- Encontró el evento más cercano comparando la etiqueta `Fecha` (las fechas con año primero se comparan bien como texto) y lo muestra: `El evento más cercano es <nombre> <emoji>`.
+- Commits y push de la clase 8 hechos por él.
 
 **Qué le costó**
 - Armar un solo objeto con las tres etiquetas juntas (primero hizo un objeto por etiqueta) y una sola lista con los tres (primero hizo una lista por evento).
 - Detalles de sintaxis: el `=` después del nombre (`const Navidad = {`), las comas entre objetos, las llaves.
-- Pasó varios intentos con mensajes de error; se cansó y cortó la clase para dormir.
+- Mezclar el ejemplo de la clase con su código (copió `edad`, `precios`, etc.); funciona mejor probar el ejemplo solo y después adaptarlo.
+- Pedir una etiqueta del objeto como si fuera una caja suelta (`Emoji` en vez de `masCerca.Emoji`).
+- Se frustró y pidió que se le diga la línea cuando ya había intentado muchas veces; se le mostró la pieza que faltaba y después explicó con sus palabras.
+- Pasó varios intentos con mensajes de error; cortó una vez para dormir y retomó otro día.
 
 **Pendiente de clases anteriores**
 - Responder el chequeo de las clases 5, 6, 7 y 8.
+- Limpiar `script.js`: borrar las listas viejas `nombres` y `fechas`, el `for` viejo y el evento único (`Evento`, `cumple`); `DiasQueQuedan` repite los datos de `TresFechasImportantes`, usar una sola lista.
 - `Uff, falta un montón` y `¡Ya casi!` no dicen de qué evento son.
 - Practicar él solo `git add`, `git commit -m`, `git push`.
 - Nombres de variables en minúscula y sin tildes (`diasQueFaltanPara`); etiquetas `fecha` y `emoji` en minúscula como en la misión.
 
 ## Próxima clase
-Retomar la clase 8 en el punto de arriba. Después, clase 9: pedir datos al usuario y validar.
+Clase 9: pedir datos al usuario y validar. Misión: que el usuario ingrese su evento y fecha, y mostrar un error amigable si la fecha es inválida o el nombre está vacío.

@@ -5,6 +5,7 @@ const diaDeLaSemana = cumple.getDay();
 if (diaDeLaSemana === 0  || diaDeLaSemana === 6) {
   console.log("Es fin de Semana 🥳");
 }
+
 function calcularDiasQueFaltan(fecha) {
   const hoy = new Date();
   const dias = (fecha - hoy) / (8.64e+7);
@@ -62,5 +63,16 @@ for (let i = 1; i < DiasQueQuedan.length; i++) {
 }
 
 console.log("El evento más cercano es", masCerca.nombre, masCerca.Emoji);
-
-
+const evento = prompt("¿Como se llama el Evento?");
+const DiaEvento = prompt("¿Cuando es?");
+if (evento === "" || evento === null)
+console.log("Escribi tu fecha que quieras y cuando es"); 
+else {
+const GuardaLosDias = calcularDiasQueFaltan(new Date(DiaEvento))
+const mensaje = armarMensaje(GuardaLosDias,evento) 
+if (isNaN(GuardaLosDias)) {
+    console.log("La fecha tiene que ser una fecha");
+  } else {
+    console.log(evento, "Faltan", GuardaLosDias, "dias");
+  }
+}
